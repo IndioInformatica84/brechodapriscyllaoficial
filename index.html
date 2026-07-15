@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTRGjfqg3cgtQHhmVrqRHT7UQaokP8aGtP1dMLL44NoTfFPaa4L" sizes="32x32">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brechó da Priscylla | Loja Virtual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Inter:wght@300;400;600;800&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #0b090a; 
+            color: #f5f3f4; 
+        }
+        
+        .cursive-font { 
+            font-family: 'Alex Brush', cursive; 
+        }
+
+        @keyframes neon-pink-blue-shaky {
+            0%, 100%, 30%, 70%, 90% {
+                color: #ffb3d9; 
+                text-shadow: 
+                    0 0 2px #ffb3d9,
+                    0 0 6px rgba(0, 127, 255, 0.9),
+                    0 0 15px rgba(0, 127, 255, 0.7),
+                    0 0 30px rgba(0, 127, 255, 0.5),
+                    0 0 50px rgba(0, 127, 255, 0.3);
+            }
+            5%, 45%, 75% {        
+                color: #cc6699;
+                text-shadow: 
+                    0 0 1px #cc6699,
+                    0 0 3px rgba(0, 127, 255, 0.5),
+                    0 0 8px rgba(0, 127, 255, 0.3),
+                    0 0 15px rgba(0, 127, 255, 0.1);
+            }
+            8%, 48% {
+                color: #260014;
+                text-shadow: none;
+            }
+            50%, 54% {
+                color: #ffffff;
+                text-shadow: 
+                    0 0 3px #ffb3d9,
+                    0 0 12px #007fff,
+                    0 0 35px #007fff,
+                    0 0 70px #007fff;
+            }
+        }
+
+        @keyframes subtitle-flicker {
+            0%, 100%, 40%, 80% {
+                color: #38bdf8;
+                text-shadow: 0 0 6px rgba(56, 189, 248, 0.6);
+            }
+            5%, 42% {
+                color: #0f4c66;
+                text-shadow: 0 0 2px rgba(56, 189, 248, 0.2);
+            }
+        }
+
+        .neon-title-pink-blue-shaky {
+            font-size: 2.8rem; 
+            line-height: 1.1;
+            font-weight: 400;
+            animation: neon-pink-blue-shaky 2.5s infinite;
+        }
+        @media (min-width: 768px) {
+            .neon-title-pink-blue-shaky {
+                font-size: 4.8rem;
+            }
+        }
+
+        .neon-subtitle-shaky {
+            animation: subtitle-flicker 3.5s infinite;
+        }
+
+        .neon-border-pink { 
+            border: 1px solid rgba(244, 63, 94, 0.3); 
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.1); 
+        }
+        .neon-border-pink:hover { 
+            border-color: #f43f5e; 
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.4); 
+        }
+        
+        .text-pink-accent { color: #f43f5e; } 
+        .text-blue-accent { color: #38bdf8; } 
+        .text-green-accent { color: #34d399; } 
+
+        .neon-text-pink { 
+            color: #f43f5e; 
+            text-shadow: 0 0 10px rgba(244, 63, 94, 0.6); 
+        }
+        .neon-text-blue { 
+            color: #38bdf8; 
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.6); 
+        }
+        .neon-text-green { 
+            color: #34d399; 
+            text-shadow: 0 0 10px rgba(52, 211, 153, 0.6); 
+        }
+
+        .btn-pink { 
+            background: #f43f5e; 
+            color: white;
+            transition: all 0.3s ease; 
+        }
+        .btn-pink:hover { 
+            background: #e11d48; 
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.6); 
+        }
+
+        .btn-blue { 
+            background: #0284c7; 
+            color: white;
+            transition: all 0.3s ease; 
+        }
+        .btn-blue:hover { 
+            background: #0369a1; 
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.5); 
+        }
+
+        .btn-green { 
+            background: #10b981; 
+            color: white;
+            transition: all 0.3s ease; 
+        }
+        .btn-green:hover { 
+            background: #059669; 
+            transform: scale(1.02); 
+            box-shadow: 0 0 20px rgba(52, 211, 153, 0.5); 
+        }
+
+        .btn-bought { 
+            background: #38bdf8 !important; 
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.8) !important; 
+            color: #0b090a !important; 
+            font-weight: 900;
+        }
+        
+        .glass { 
+            background: rgba(22, 19, 20, 0.85); 
+            backdrop-filter: blur(10px); 
+        }
+
+        .modal { 
+            display: none; 
+            position: fixed; 
+            inset: 0; 
+            background: rgba(0,0,0,0.9); 
+            z-index: 1000; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        .modal.active { display: flex; }
+        
+        .page-btn { transition: all 0.2s; }
+        .page-btn.active { 
+            background: #f43f5e; 
+            color: white; 
+            box-shadow: 0 0 10px #f43f5e; 
+        }
+        
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { text-shadow: 0 0 4px rgba(244, 63, 94, 0.4); opacity: 0.8; }
+            50% { text-shadow: 0 0 10px rgba(244, 63, 94, 0.8); opacity: 1; }
+        }
+        @keyframes mini-pulse {
+            0% { box-shadow: 0 0 8px rgba(244, 63, 94, 0.3); }
+            50% { box-shadow: 0 0 18px rgba(244, 63, 94, 0.6); }
+            100% { box-shadow: 0 0 8px rgba(244, 63, 94, 0.3); }
+        }
+        .glow-text-mini { animation: pulseGlow 3s infinite ease-in-out; }
+        .btn-cta-mini { 
+            animation: mini-pulse 2s infinite ease-in-out; 
+            transition: all 0.3s; 
+        }
+        .btn-cta-mini:hover { 
+            background-color: #f43f5e; 
+            color: white; 
+            animation: none; 
+            box-shadow: 0 0 20px #f43f5e; 
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-audio" loop style="display:none;"></audio>
+
+    <header class="glass border-b border-zinc-800 sticky top-0 z-50 py-4">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="hidden md:block w-1/4">
+                <i class="fa-solid fa-gem text-pink-500/50 text-2xl"></i>
+            </div>
+            
+            <div class="text-center w-full md:w-2/4">
+                <h1 class="cursive-font neon-title-pink-blue-shaky">
+                    Brechó da Priscylla
+                </h1>
+                <p class="text-[10px] md:text-xs tracking-[0.25em] uppercase font-semibold mt-1 neon-subtitle-shaky">
+                    de Ananindeua-PA para o mundo
+                </p>
+            </div>
+            
+            <div class="flex justify-center md:justify-end items-center space-x-4 w-full md:w-1/4">
+                <button onclick="openCartModal()" class="btn-pink text-white text-[11px] font-black uppercase tracking-wider px-4 py-2.5 rounded-lg flex items-center space-x-1">
+                    <span>Finalizar Compra</span>
+                </button>
+                <div onclick="openCartModal()" class="relative group cursor-pointer pr-2">
+                    <i class="fa-solid fa-bag-shopping text-pink-400 text-2xl group-hover:neon-text-pink transition"></i>
+                    <span id="cart-count" class="absolute -top-3 -right-1 bg-sky-600 text-white text-[10px] rounded-full h-5 w-5 flex items-center justify-center border border-black font-bold">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6" id="product-grid"></div>
+        <div id="pagination" class="flex justify-center items-center mt-12 space-x-2"></div>
+    </main>
+
+    <footer class="bg-[#050404] border-t border-zinc-800 mt-16 py-12 relative">
+        <div onclick="openLogin()" class="absolute bottom-0 left-0 w-12 h-12 cursor-default opacity-0"></div>
+        <div class="container mx-auto px-4 text-center">
+            <h4 class="cursive-font text-3xl neon-text-pink mb-4 tracking-wide">Brechó da Priscylla</h4>
+            
+            <div class="flex justify-center space-x-8 mb-8">
+                <a id="link-whatsapp" href="#" target="_blank" class="text-zinc-400 hover:neon-text-blue transition"><i class="fa-brands fa-whatsapp text-2xl"></i></a>
+                <a id="link-instagram" href="#" target="_blank" class="text-zinc-400 hover:neon-text-pink transition"><i class="fa-brands fa-instagram text-2xl"></i></a>
+            </div>
+
+            <div class="max-w-md mx-auto p-5 border border-zinc-800 rounded-lg glass text-[10px] text-zinc-400 uppercase tracking-tighter font-semibold space-y-4">
+                <div>
+                    Segurança garantida com criptografia de ponta. <br> Enviamos de Ananindeua para todos os estados.
+                </div>
+                
+                <div class="border-t border-zinc-800/60 pt-4 flex flex-col items-center justify-center">
+                    <span class="font-bold tracking-wide text-pink-400 uppercase glow-text-mini text-[11px]">
+                        Quer um site como este?
+                    </span>
+                    <span class="text-zinc-500 text-[9px] uppercase font-medium mt-0.5 mb-2.5">
+                        Clique em saiba mais
+                    </span>
+                    <a href="https://indioinformatica.netlify.app/" target="_blank" class="inline-block border border-pink-400 text-pink-400 font-bold text-[9px] uppercase tracking-wider px-6 py-2 rounded btn-cta-mini">
+                        <i class="fa-solid fa-globe mr-1"></i> Saiba Mais
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modais -->
+    <div id="cartModal" class="modal">
+        <div class="glass p-6 rounded-xl border border-pink-500/30 w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto">
+            <h2 class="font-bold text-pink-400 text-center uppercase text-base tracking-widest mb-6">Resumo do Pedido</h2>
+            <div class="space-y-3 mb-6">
+                <p class="text-[10px] text-sky-400 font-bold uppercase tracking-wider">Seus Dados</p>
+                <input type="text" id="clientName" placeholder="Seu Nome Completo" class="w-full bg-zinc-900 border border-zinc-700 p-2.5 rounded text-sm text-white outline-none focus:border-pink-500">
+                <input type="text" id="clientWhatsapp" placeholder="Seu WhatsApp (DDD + Número)" class="w-full bg-zinc-900 border border-zinc-700 p-2.5 rounded text-sm text-white outline-none focus:border-pink-500">
+            </div>
+            <div class="mb-6">
+                <p class="text-[10px] text-sky-400 font-bold uppercase tracking-wider mb-2">Produtos Selecionados</p>
+                <div id="cart-items-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+            </div>
+            <div class="border-t border-zinc-800 pt-4 mb-6 flex justify-between items-center">
+                <span class="text-xs uppercase text-zinc-400">Valor Total:</span>
+                <span id="cart-total-price" class="text-xl font-bold neon-text-green">R$ 0,00</span>
+            </div>
+            <button onclick="sendOrder(this)" id="btnFinalizar" class="w-full btn-green text-white py-3 rounded-lg font-black text-xs uppercase tracking-widest mb-3">
+                <i class="fa-solid fa-paper-plane mr-1 text-sm"></i> Confirmar e Enviar Pedido
+            </button>
+            <button onclick="closeCartModal()" class="w-full text-center text-zinc-500 text-[10px] uppercase tracking-wider font-semibold hover:text-white transition">Continuar Comprando</button>
+        </div>
+    </div>
+
+    <div id="alertModal" class="modal">
+        <div class="glass p-8 rounded-xl neon-border-pink max-w-sm w-full mx-4 text-center">
+            <div class="w-16 h-16 bg-pink-500/10 border border-pink-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-[0_0_15px_rgba(244,63,94,0.4)]">
+                <i class="fa-solid fa-gift neon-text-pink text-2xl"></i>
+            </div>
+            <h3 id="alertModalTitle" class="neon-text-pink font-bold uppercase tracking-widest text-sm mb-3">Pedido enviado com sucesso!</h3>
+            <p id="alertModalText" class="text-zinc-300 text-xs leading-relaxed mb-6 font-medium"></p>
+            <button onclick="closeAlertModal()" class="w-full btn-pink text-white font-black text-xs uppercase tracking-widest py-3 rounded-lg transition-all duration-300">OK</button>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal">
+        <div class="glass p-8 rounded-xl border border-pink-500/30 w-80 text-center">
+            <h2 class="text-pink-400 mb-6 uppercase tracking-widest text-sm">Acesso Restrito</h2>
+            <input type="text" id="adminUser" placeholder="Usuário" class="w-full bg-zinc-900 border border-zinc-700 p-2 mb-3 rounded text-sm text-white">
+            <input type="password" id="adminPass" placeholder="Senha" class="w-full bg-zinc-900 border border-zinc-700 p-2 mb-6 rounded text-sm text-white">
+            <button onclick="checkLogin()" class="w-full btn-pink text-white py-2 rounded font-bold uppercase text-xs">Entrar</button>
+            <button onclick="closeLogin()" class="mt-4 text-zinc-500 text-[10px] uppercase">Fechar</button>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="modal">
+        <div class="glass p-6 rounded-xl border border-pink-500/30 w-full max-w-3xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-pink-400 uppercase tracking-widest">Painel de Controle</h2>
+                <button onclick="logout()" class="text-red-500 text-xs font-bold uppercase">Sair</button>
+            </div>
+            <div class="bg-zinc-900/50 p-4 rounded-lg border border-pink-500/20 mb-8">
+                <p class="text-pink-400 text-[10px] uppercase font-bold mb-3 tracking-widest">Configurações de Contato</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                    <input type="text" id="cfgWhatsapp" placeholder="WhatsApp (5591...)" class="bg-zinc-800 border border-zinc-700 p-2 rounded text-xs text-white outline-none">
+                    <input type="text" id="cfgInstagram" placeholder="Instagram (sem @)" class="bg-zinc-800 border border-zinc-700 p-2 rounded text-xs text-white outline-none">
+                </div>
+                <button onclick="saveConfig()" class="w-full bg-pink-600/20 text-pink-400 border border-pink-500/30 py-2 rounded font-bold uppercase text-[10px] hover:bg-pink-600 hover:text-white transition">Atualizar Redes Sociais</button>
+            </div>
+            <div class="bg-zinc-900/50 p-4 rounded-lg border border-zinc-700 mb-8 space-y-3">
+                <input type="hidden" id="editIndex" value="-1">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <input type="text" id="prodNome" placeholder="Nome do Produto" class="bg-zinc-800 border border-zinc-600 p-2 rounded text-sm text-white outline-none">
+                    <input type="text" id="prodPreco" oninput="mascaraPreco(this)" placeholder="Preço (Ex: 150,00)" class="bg-zinc-800 border border-zinc-600 p-2 rounded text-sm text-white outline-none">
+                </div>
+                <input type="text" id="prodImg" placeholder="URL da Imagem" class="w-full bg-zinc-800 border border-zinc-600 p-2 rounded text-sm text-white outline-none">
+                <button onclick="saveProduct()" id="saveBtn" class="w-full btn-green text-white py-2 rounded font-bold uppercase text-xs">Salvar Produto</button>
+            </div>
+            <div class="space-y-2" id="admin-list-container"></div>
+        </div>
+    </div>
+
+    <script>
+        // LEMBRETE: Certifique-se de substituir pela URL da sua nova implantação do Apps Script
+        const API_URL = "https://script.google.com/macros/s/AKfycbyysGFkoeAvXLp2YkjpvK8bsAHatPmG4csSWzMl50c48pqfI_o4zVTmMUwXJWcI4NVUHw/exec";
+
+        let produtos = JSON.parse(localStorage.getItem('achados_db')) || [];
+        let config = JSON.parse(localStorage.getItem('achados_cfg')) || { whatsapp: "5591900000000", instagram: "priscylla" };
+        
+        const itensPorPagina = 16;
+        let paginaAtual = 1;
+
+        let totalNoCarrinho = 0;
+        let itensAdicionados = {};
+
+        const streamUrl = "https://stream.vagalume.fm/hls/14623883771774082279/aac.m3u8";
+        const audioEl = document.getElementById('bg-audio');
+        let audioIniciado = false;
+
+        async function carregarDadosDaPlanilha() {
+            try {
+                const response = await fetch(API_URL);
+                const data = await response.json();
+                if (data && Array.isArray(data.produtos)) {
+                    produtos = data.produtos;
+                    localStorage.setItem('achados_db', JSON.stringify(produtos));
+                }
+                if (data && data.config) {
+                    config = data.config;
+                    localStorage.setItem('achados_cfg', JSON.stringify(config));
+                }
+                renderAll(); 
+            } catch (error) {
+                console.log("Iniciando via cache local. Erro ao conectar com a nuvem:", error);
+                renderAll(); 
+            }
+        }
+
+        function syncAll() {
+            localStorage.setItem('achados_db', JSON.stringify(produtos));
+            localStorage.setItem('achados_cfg', JSON.stringify(config));
+            renderAll();
+            fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ produtos: produtos, config: config })
+            })
+            .then(() => console.log("Salvo na planilha com sucesso!"))
+            .catch(err => console.error("Erro ao salvar na planilha:", err));
+        }
+
+        function inicializarAudio() {
+            if (audioIniciado) return;
+            if (Hls.isSupported()) {
+                const hls = new Hls();
+                hls.loadSource(streamUrl);
+                hls.attachMedia(audioEl);
+                hls.on(Hls.Events.MANIFEST_PARSED, function() {
+                    audioEl.play().then(() => {
+                        audioIniciado = true;
+                        removerEventosAtivacao();
+                    }).catch(err => console.log("Aguardando interação real do usuário..."));
+                });
+            } else if (audioEl.canPlayType('application/vnd.apple.mpegurl')) {
+                audioEl.src = streamUrl;
+                audioEl.play().then(() => {
+                    audioIniciado = true;
+                    removerEventosAtivacao();
+                }).catch(err => console.log("Aguardando interação real do usuário..."));
+            }
+        }
+
+        window.addEventListener('click', inicializarAudio);
+        window.addEventListener('scroll', inicializarAudio);
+        window.addEventListener('touchstart', inicializarAudio);
+
+        function removerEventosAtivacao() {
+            window.removeEventListener('click', inicializarAudio);
+            window.removeEventListener('scroll', inicializarAudio);
+            window.removeEventListener('touchstart', inicializarAudio);
+        }
+
+        function customAlert(title, message) {
+            document.getElementById('alertModalTitle').innerText = title;
+            document.getElementById('alertModalText').innerText = message;
+            document.getElementById('alertModal').classList.add('active');
+        }
+
+        function closeAlertModal() { document.getElementById('alertModal').classList.remove('active'); }
+
+        document.getElementById('alertModal').addEventListener('click', function(e) {
+            if (e.target === this) closeAlertModal();
+        });
+
+        function mascaraPreco(input) {
+            let valor = input.value.replace(/\D/g, ""); 
+            if (valor === "") { input.value = ""; return; }
+            valor = (parseInt(valor) / 100).toFixed(2); 
+            valor = valor.replace(".", ",");
+            valor = valor.replace(/\B(?=(\d{3})+(?!\d))/g, "."); 
+            input.value = valor;
+        }
+
+        function parsePreco(precoStr) {
+            if (!precoStr) return 0;
+            let limpo = precoStr.toString().trim().replace(/\s/g, '');
+            if (!limpo.includes(',') && !limpo.includes('.')) {
+                let numDireto = parseFloat(limpo);
+                return isNaN(numDireto) ? 0 : numDireto;
+            }
+            if (limpo.includes(',') && limpo.includes('.')) {
+                limpo = limpo.replace(/\./g, '').replace(',', '.');
+            } else {
+                limpo = limpo.replace(',', '.');
+            }
+            let num = parseFloat(limpo);
+            return isNaN(num) ? 0 : num;
+        }
+
+        function renderAll() {
+            document.getElementById('link-whatsapp').href = `https://wa.me/${config.whatsapp}`;
+            document.getElementById('link-instagram').href = `https://instagram.com/${config.instagram}`;
+            document.getElementById('cfgWhatsapp').value = config.whatsapp;
+            document.getElementById('cfgInstagram').value = config.instagram;
+
+            const totalPaginas = Math.ceil(produtos.length / itensPorPagina);
+            if (paginaAtual > totalPaginas && totalPaginas > 0) paginaAtual = totalPaginas;
+            
+            const inicio = (paginaAtual - 1) * itensPorPagina;
+            const fim = inicio + itensPorPagina;
+            const produtosPagina = produtos.slice(inicio, fim);
+
+            document.getElementById('product-grid').innerHTML = produtosPagina.map((p, i) => {
+                const globalIdx = inicio + i;
+                const jahAdicionado = itensAdicionados[globalIdx] !== undefined;
+                const valorExibicao = parsePreco(p.preco).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+                return `
+                <div class="glass rounded-xl overflow-hidden neon-border-pink transition-all group">
+                    <div class="p-3 md:p-5">
+                        <img src="${p.img}" class="w-full h-32 md:h-44 object-cover mb-3 md:mb-4 rounded">
+                        <h3 class="text-xs md:text-sm font-semibold text-zinc-100 mb-2 h-10 line-clamp-2">${p.nome}</h3>
+                        <div class="text-base md:text-xl font-bold neon-text-green mb-3 md:mb-4">R$ ${valorExibicao}</div>
+                        <div class="flex items-center justify-between bg-zinc-950 rounded-lg border border-zinc-800 p-1 mb-3">
+                            <button onclick="changeQty(${globalIdx}, -1)" class="w-8 h-8 text-pink-400 font-bold">-</button>
+                            <input type="number" id="qty-${globalIdx}" value="${itensAdicionados[globalIdx] || 1}" class="bg-transparent text-center w-10 text-xs font-bold text-zinc-100 outline-none" readonly>
+                            <button onclick="changeQty(${globalIdx}, 1)" class="w-8 h-8 text-emerald-400 font-bold">+</button>
+                        </div>
+                        <button id="btn-buy-${globalIdx}" onclick="toggleCompra(${globalIdx}, this)" 
+                            class="w-full ${jahAdicionado ? 'btn-bought' : 'btn-pink'} py-2.5 md:py-3 rounded-lg font-black text-[11px] md:text-xs uppercase tracking-widest">
+                            ${jahAdicionado ? 'Adicionado!' : 'Comprar Agora'}
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            let htmlPaginas = "";
+            for (let j = 1; j <= totalPaginas; j++) {
+                htmlPaginas += `<button onclick="irParaPagina(${j})" class="page-btn w-10 h-10 border border-zinc-800 rounded font-bold ${j === paginaAtual ? 'active' : 'text-zinc-400 hover:border-pink-500'}">${j}</button>`;
+            }
+            document.getElementById('pagination').innerHTML = htmlPaginas;
+
+            document.getElementById('admin-list-container').innerHTML = produtos.map((p, i) => `
+                <div class="flex items-center justify-between bg-zinc-800/40 p-3 rounded border border-zinc-700 cursor-pointer" onclick="loadEdit(${i})">
+                    <div class="flex items-center space-x-3">
+                        <img src="${p.img}" class="w-10 h-10 rounded object-cover">
+                        <div class="text-[10px] font-bold uppercase">${p.nome}</div>
+                    </div>
+                    <button onclick="deleteProduct(event, ${i})" class="text-red-500 p-2"><i class="fa-solid fa-trash-can"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function irParaPagina(num) {
+            paginaAtual = num;
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changeQty(index, delta) {
+            const input = document.getElementById(`qty-${index}`);
+            if (itensAdicionados[index] !== undefined) return;
+            let val = parseInt(input.value) + delta;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+
+        document.getElementById('cartModal').addEventListener('click', function(e) {
+            if (e.target === this) closeCartModal();
+        });
+
+        function toggleCompra(index, btn) {
+            const input = document.getElementById(`qty-${index}`);
+            const qtd = parseInt(input.value);
+            if (itensAdicionados[index] === undefined) {
+                itensAdicionados[index] = qtd;
+                btn.classList.add('btn-bought');
+                btn.innerText = "Adicionado!";
+            } else {
+                delete itensAdicionados[index];
+                btn.classList.remove('btn-bought');
+                btn.innerText = "Comprar Agora";
+                input.value = 1;
+            }
+            updateCartCount();
+        }
+
+        function updateCartCount() {
+            totalNoCarrinho = Object.values(itensAdicionados).reduce((a, b) => a + b, 0);
+            document.getElementById('cart-count').innerText = totalNoCarrinho;
+        }
+
+        function openCartModal() {
+            const listContainer = document.getElementById('cart-items-list');
+            let totalGeral = 0;
+            let htmlItems = "";
+            if (Object.keys(itensAdicionados).length === 0) {
+                listContainer.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4">Nenhum produto selecionado ainda.</p>`;
+                document.getElementById('cart-total-price').innerText = "R$ 0,00";
+                document.getElementById('cartModal').classList.add('active');
+                return;
+            }
+            for (let index in itensAdicionados) {
+                const produto = produtos[index];
+                const qtd = itensAdicionados[index];
+                const valorNum = parsePreco(produto.preco);
+                const subtotal = valorNum * qtd;
+                totalGeral += subtotal;
+                htmlItems += `
+                <div class="flex items-center justify-between bg-zinc-950 p-2 rounded border border-zinc-800 text-xs">
+                    <div class="pr-2">
+                        <p class="font-semibold text-zinc-200 line-clamp-1">${produto.nome}</p>
+                        <p class="text-[10px] text-zinc-400">${qtd}x R$ ${valorNum.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
+                    </div>
+                    <span class="font-bold text-emerald-400 whitespace-nowrap">R$ ${subtotal.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                </div>`;
+            }
+            listContainer.innerHTML = htmlItems;
+            document.getElementById('cart-total-price').innerText = `R$ ${totalGeral.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            document.getElementById('cartModal').classList.add('active');
+        }
+
+        function closeCartModal() { document.getElementById('cartModal').classList.remove('active'); }
+
+        // NOVA FUNÇÃO: Envia o pedido diretamente para o Google Apps Script da Planilha
+        function sendOrder(botao) {
+            const nome = document.getElementById('clientName').value.trim();
+            const whats = document.getElementById('clientWhatsapp').value.trim();
+            if (!nome || !whats) { customAlert("Aviso do Sistema", "Por favor, preencha seu Nome e seu WhatsApp antes de continuar."); return; }
+            if (Object.keys(itensAdicionados).length === 0) { customAlert("Aviso do Sistema", "Seu carrinho está vazio!"); return; }
+
+            const textoOriginal = botao.innerHTML;
+            botao.innerText = "Processando Pedido...";
+            botao.disabled = true;
+
+            let resumoProdutosText = "";
+            let totalGeral = 0;
+            for (let index in itensAdicionados) {
+                const produto = produtos[index];
+                const qtd = itensAdicionados[index];
+                const valorNum = parsePreco(produto.preco);
+                const subtotal = valorNum * qtd;
+                totalGeral += subtotal;
+                resumoProdutosText += `• ${qtd}x ${produto.nome}\n  Preço Un.: R$ ${valorNum.toLocaleString('pt-BR', {minimumFractionDigits: 2})} | Subtotal: R$ ${subtotal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}\n\n`;
+            }
+
+            // Encapsula os dados para enviar à API da Planilha
+            const payload = {
+                action: "novo_pedido",
+                nome: nome,
+                whatsapp: whats,
+                resumoProdutos: resumoProdutosText,
+                total: `R$ ${totalGeral.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`
+            };
+
+            fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data.status === "success") {
+                    closeCartModal();
+                    customAlert("Pedido enviado com sucesso!", "Logo mais um atendente entrará em contato com você!");
+                    itensAdicionados = {};
+                    updateCartCount();
+                    renderAll();
+                } else {
+                    customAlert("Erro no Planilha", "A planilha não conseguiu processar o e-mail: " + data.message);
+                }
+                botao.innerHTML = textoOriginal;
+                botao.disabled = false;
+            })
+            .catch(error => {
+                customAlert("Erro de Conexão", "Não foi possível enviar o pedido para a central do Google.");
+                botao.innerHTML = textoOriginal;
+                botao.disabled = false;
+            });
+        }
+
+        function openLogin() { document.getElementById('loginModal').classList.add('active'); }
+        function closeLogin() { document.getElementById('loginModal').classList.remove('active'); }
+        function checkLogin() {
+            if(document.getElementById('adminUser').value === "priscylla" && document.getElementById('adminPass').value === "@duda321") {
+                closeLogin();
+                document.getElementById('adminPanel').classList.add('active');
+            } else { customAlert("Acesso Negado", "Usuário ou senha de administrador incorretos."); }
+        }
+
+        function saveConfig() {
+            config.whatsapp = document.getElementById('cfgWhatsapp').value.replace(/\D/g, '');
+            config.instagram = document.getElementById('cfgInstagram').value.replace('@', '');
+            syncAll();
+            customAlert("Sucesso", "Configurações atualizadas!");
+        }
+
+        function saveProduct() {
+            const nome = document.getElementById('prodNome').value;
+            const preco = document.getElementById('prodPreco').value;
+            const img = document.getElementById('prodImg').value;
+            const index = parseInt(document.getElementById('editIndex').value);
+            if(!nome || !preco || !img) return customAlert("Campos Incompletos", "Preencha todos os campos do produto antes de salvar.");
+            if(index === -1) produtos.push({ nome, preco, img });
+            else produtos[index] = { nome, preco, img };
+            resetForm();
+            syncAll();
+        }
+
+        function deleteProduct(e, index) {
+            e.stopPropagation();
+            if(confirm("Deseja realmente deletar este produto?")) {
+                produtos.splice(index, 1);
+                delete itensAdicionados[index];
+                updateCartCount();
+                syncAll(); 
+            }
+        }
+
+        function loadEdit(index) {
+            const p = produtos[index];
+            document.getElementById('prodNome').value = p.nome;
+            const inputPreco = document.getElementById('prodPreco');
+            inputPreco.value = p.preco;
+            mascaraPreco(inputPreco); 
+            document.getElementById('prodImg').value = p.img;
+            document.getElementById('editIndex').value = index;
+            document.getElementById('saveBtn').innerText = "Atualizar";
+        }
+
+        function resetForm() {
+            document.getElementById('prodNome').value = "";
+            document.getElementById('prodPreco').value = "";
+            document.getElementById('prodImg').value = "";
+            document.getElementById('editIndex').value = "-1";
+            document.getElementById('saveBtn').innerText = "Salvar Produto";
+        }
+
+        function logout() { document.getElementById('adminPanel').classList.remove('active'); }
+
+        renderAll();
+        carregarDadosDaPlanilha();
+    </script>
+</body>
+</html>
